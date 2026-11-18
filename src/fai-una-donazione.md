@@ -22,19 +22,19 @@ Per sostenere AMO puoi fare una donazione presso la nostra segreteria al piano t
 **Unicredit Banca**
 <div style="display: flex; align-items: center; justify-content: space-between; background: #f8f9fa; padding: 10px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 15px;">
     <span id="iban1" style="font-family: monospace; font-weight: bold; font-size: 0.85rem;">IT 02 J 02008 23313 000028482407</span>
-    <button onclick="copiaTesto('iban1', this)" style="cursor: pointer; border: none; background: #004a99; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem;">Copia</button>
+    <button onclick="copiaTesto('iban1', this)" aria-label="Copia IBAN Unicredit" style="cursor: pointer; border: none; background: #004a99; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem;">Copia</button>
 </div>
 
 **BPER**
 <div style="display: flex; align-items: center; justify-content: space-between; background: #f8f9fa; padding: 10px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 15px;">
     <span id="iban2" style="font-family: monospace; font-weight: bold; font-size: 0.85rem;">IT 91 T 05387 23300 000001125000</span>
-    <button onclick="copiaTesto('iban2', this)" style="cursor: pointer; border: none; background: #004a99; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem;">Copia</button>
+    <button onclick="copiaTesto('iban2', this)" aria-label="Copia IBAN BPER" style="cursor: pointer; border: none; background: #004a99; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem;">Copia</button>
 </div>
 
 **BSGSP**
 <div style="display: flex; align-items: center; justify-content: space-between; background: #f8f9fa; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
     <span id="iban3" style="font-family: monospace; font-weight: bold; font-size: 0.85rem;">IT 11 Y 05034 23301 000000000899</span>
-    <button onclick="copiaTesto('iban3', this)" style="cursor: pointer; border: none; background: #004a99; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem;">Copia</button>
+    <button onclick="copiaTesto('iban3', this)" aria-label="Copia IBAN BSGSP" style="cursor: pointer; border: none; background: #004a99; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem;">Copia</button>
 </div>
 
 </div>
@@ -63,7 +63,7 @@ Basta riportare il codice fiscale:
 
 <div style="background: rgba(255,255,255,0.15); border: 2px dashed rgba(255,255,255,0.4); padding: 15px; border-radius: 12px; margin: 15px 0;">
     <span id="cf" style="font-size: 1.5rem; font-family: monospace; font-weight: 900; letter-spacing: 1px;">90014880364</span>
-    <button onclick="copiaTesto('cf', this)" style="margin-top: 10px; display: block; width: 100%; cursor: pointer; border: none; background: white; color: #004a99; padding: 8px; border-radius: 8px; font-weight: bold;">Copia Codice</button>
+    <button onclick="copiaTesto('cf', this)" aria-label="Copia codice fiscale per il 5x1000" style="margin-top: 10px; display: block; width: 100%; cursor: pointer; border: none; background: white; color: #004a99; padding: 8px; border-radius: 8px; font-weight: bold;">Copia Codice</button>
 </div>
 
 **INSIEME CONTIAMO**
@@ -72,6 +72,8 @@ Basta riportare il codice fiscale:
 </div>
 
 <img src="/img/5x1000.jpg" alt="Devolvi il 5x1000 ad AMO: codice fiscale 90014880364" class="donazione-img" width="1200" height="455" loading="lazy">
+
+<p id="esito-copia" class="solo-lettori" role="status"></p>
 
 <script>
 function copiaTesto(idElemento, btn) {
@@ -87,6 +89,8 @@ function copiaTesto(idElemento, btn) {
 
   function mostraEsito(riuscito) {
     btn.innerHTML = riuscito ? '✓ Copiato!' : 'Copia non riuscita';
+    // Avviso letto dai lettori di schermo (il pulsante ha già un'etichetta fissa)
+    document.getElementById('esito-copia').textContent = riuscito ? 'Copiato negli appunti' : 'Copia non riuscita';
     btn.style.background = riuscito ? "#28a745" : "#c0392b";
     btn.style.color = "white";
 

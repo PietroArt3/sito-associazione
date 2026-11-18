@@ -82,11 +82,11 @@ cursor: pointer;
                     max-width: 550px;
                     box-sizing: border-box;">
 
-            <h2 class="titolo-principale" style="font-size: clamp(1.4rem, 6vw, 2.8rem); color: #004a99; line-height: 1.2; margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px;">
+            <h1 class="titolo-principale" style="font-size: clamp(1.4rem, 6vw, 2.8rem); color: #004a99; line-height: 1.2; margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px;">
                 Associazione <br>
                 Malati Oncologici <br>
                 <span class="sottotitolo-blue" style="color: #0066cc; font-size: clamp(1.2rem, 5vw, 2.1rem);">ODV CARPI</span>
-            </h2>
+            </h1>
         </div>
 
         <div style="position: relative; z-index: 3; margin: 25px auto 0 auto;
@@ -127,7 +127,7 @@ cursor: pointer;
                 </a>
                 {% elif notizia.file %}
                 <a href="{{ notizia.file }}" target="_blank" style="flex-shrink: 0;">
-                    <img src="{{ notizia.file | fotoRidotta(300) }}" alt="Foto della notizia" width="90" height="90" loading="lazy"
+                    <img src="{{ notizia.file | fotoRidotta(300) }}" alt="{{ notizia.descrizioneFoto or 'Foto della notizia' }}" width="90" height="90" loading="lazy"
                          style="display: block; width: 90px; height: 90px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
                 </a>
                 {% endif %}
@@ -146,7 +146,7 @@ cursor: pointer;
 
         <div class="fb-container" style="flex: 1; min-width: 300px; max-width: 450px; border: 2px solid #004a99; box-shadow: 0 8px 20px rgba(0,0,0,0.1); border-radius: 15px; overflow: hidden; background: #fff;">
             <div style="display: flex; align-items: center; gap: 15px; padding: 20px;">
-                <img src="/img/favicon.png" alt="Logo AMO" width="60" height="60" style="flex-shrink: 0; border-radius: 8px; border: 1px solid #eee;">
+                <img src="/img/favicon.png" alt="" width="60" height="60" style="flex-shrink: 0; border-radius: 8px; border: 1px solid #eee;">
                 <div>
                     <strong style="display: block; color: #004a99; font-size: 1.1rem; line-height: 1.3;">Associazione Malati Oncologici ODV Carpi</strong>
                     <span style="color: #555; font-size: 0.9rem;">Pagina Facebook ufficiale</span>
@@ -213,7 +213,7 @@ cursor: pointer;
 
         {% if datiPrimoPiano.foto %}
         <div style="padding: 0 15px; background-color: #fff;">
-            <img src="{{ datiPrimoPiano.foto | fotoRidotta(1300) }}" alt="In primo piano"
+            <img src="{{ datiPrimoPiano.foto | fotoRidotta(1300) }}" alt="{{ datiPrimoPiano.descrizioneFoto or datiPrimoPiano.titolo or 'Foto in primo piano' }}"
                  style="width: 100%; border-radius: 12px; display: block; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
         </div>
         {% endif %}

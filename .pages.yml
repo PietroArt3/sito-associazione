@@ -29,6 +29,10 @@ content:
         type: file
         options:
           extensions: [jpg, jpeg, png, webp, pdf]
+      - name: descrizioneFoto
+        label: Descrizione della foto
+        description: Cosa si vede nella foto, in poche parole (serve a chi non vede). Se il file è un PDF lascia vuoto.
+        type: string
       - name: testo
         label: Testo
         type: text
@@ -49,6 +53,10 @@ content:
         type: image
         options:
           extensions: [jpg, jpeg, png, webp]
+      - name: descrizioneFoto
+        label: Descrizione della foto
+        description: Cosa si vede nella foto, in poche parole (serve a chi non vede).
+        type: string
       - name: testo
         label: Testo
         type: text

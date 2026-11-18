@@ -50,6 +50,16 @@
             100% { transform: translateX(-100%); }
         }
 
+        /* Testo letto solo dai lettori di schermo */
+        .solo-lettori {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
         /* HEADER */
         header {
             width: 100%;
@@ -186,11 +196,11 @@
             <a href="/">
                 <picture>
                     <source srcset="/img/amo_logo.avif" type="image/avif">
-                    <img src="/img/amo_logo.png" alt="Logo AMO" class="logo-img" width="238" height="70">
+                    <img src="/img/amo_logo.png" alt="AMO Carpi - pagina iniziale" class="logo-img" width="238" height="70">
                 </picture>
             </a>
 
-            <nav id="main-nav">
+            <nav id="main-nav" aria-label="Menu principale">
                 <a href="/">Notizie</a>
                 <a href="/chi-siamo/">Chi Siamo</a>
                 <a href="/fai-una-donazione/">Donazioni</a>
