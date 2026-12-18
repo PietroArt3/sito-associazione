@@ -24,6 +24,12 @@ content:
       primary: testo
       fields: [testo, date]
     fields:
+      - name: titolo
+        label: Titoletto
+        description: Poche parole che compaiono in homepage sopra il testo della notizia.
+        type: string
+        options:
+          maxlength: 40
       - name: file
         label: Foto o PDF
         type: file

@@ -110,7 +110,6 @@ cursor: pointer;
     <div class="sidebar-left-container" style="flex: 1; min-width: 300px; max-width: 450px; display: flex; flex-direction: column; gap: 30px;">
 
         {% if notizie %}
-        {% set mesi = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"] %}
         <div class="notizie-container" style="width: 100%; background: #fff; border: 2px solid #004a99; border-radius: 15px; padding: 20px 20px 5px 20px; box-sizing: border-box; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
             <h4 style="margin: 0 0 5px 0; color: #004a99; text-transform: uppercase; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; text-align: center;">
                 Ultime Notizie
@@ -118,7 +117,6 @@ cursor: pointer;
             {# I file delle notizie si chiamano anno-mese-giorno-ora: dal più recente, solo i primi 3 #}
             {% asyncEach chiave, notizia in notizie | dictsort | reverse %}
             {% if loop.index <= 3 %}
-            {% set data = chiave.split("-") %}
             <div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px 0;{% if loop.index > 1 %} border-top: 1px solid #eee;{% endif %}">
                 {% if notizia.file and notizia.file.toLowerCase().endsWith(".pdf") %}
                 <a href="{{ notizia.file }}" target="_blank" aria-label="Apri il PDF"
@@ -132,9 +130,11 @@ cursor: pointer;
                 </a>
                 {% endif %}
                 <div style="flex: 1; min-width: 0;">
-                    <p style="margin: 0 0 5px 0; color: #0066cc; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
-                        {{ data[2] | int }} {{ mesi[(data[1] | int) - 1] }} {{ data[0] }}
-                    </p>
+                    {% if notizia.titolo %}
+                    <h5 style="margin: 0 0 5px 0; color: #0066cc; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
+                        {{ notizia.titolo }}
+                    </h5>
+                    {% endif %}
                     <p class="notizia-testo" style="margin: 0; color: #444; font-size: 0.95rem; line-height: 1.5; white-space: pre-line;">{{ notizia.testo }}</p>
                     <button type="button" class="notizia-altro" hidden>Leggi tutto</button>
                 </div>
@@ -230,13 +230,18 @@ cursor: pointer;
         {% endif %}
     </div>
 
-    <div class="notiziamo-container" style="width: 100%; background: #fff; border: 3px solid #004a99; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 25px rgba(0,0,0,0.15); text-align: center;">
-        <div style="background: #004a99; color: white; padding: 18px 10px;">
-            <h3 style="margin: 0; text-transform: uppercase; letter-spacing: 0.07em; font-size: clamp(1rem, 5vw, 1.6rem); font-weight: 900; white-space: nowrap;">
-                NotiziAMO 12/2026
-            </h3>
-        </div>
-        <div style="padding: 10px 20px 25px 20px;">
+    <div class="notiziamo-container" style="width: 100%; background: #fff; border: 2px solid #004a99; border-radius: 15px; padding: 20px; box-sizing: border-box; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+        <h4 style="margin: 0 0 15px 0; color: #004a99; text-transform: uppercase; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px;">
+            NotiziAMO 12/2026
+        </h4>
+        <p style="font-size: 0.9rem; color: #555; margin-bottom: 20px;">È disponibile il nuovo numero natalizio di <strong>AMO</strong>.</p>
+        <a href="/img/in_primo_piano/NOTIZIAMO_DICEMBRE_2026.pdf" target="_blank"
+           onmouseover="this.style.transform='scale(1.03)';"
+           onmouseout="this.style.transform='scale(1)';"
+           style="display: block; width: fit-content; margin: 0 auto; transition: transform 0.2s ease;">
+            <img src="/img/in_primo_piano/NOTIZIAMO_DICEMBRE_2026.webp" alt="Prima pagina di NotiziAMO, dicembre 2026" width="220" height="311" loading="lazy"
+                 style="display: block; width: 220px; max-width: 100%; height: auto; border: 1px solid #eee; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+        </a>
              <a href="/img/in_primo_piano/NOTIZIAMO_DICEMBRE_2026.pdf"
                 target="_blank"
                 onmouseover="this.style.backgroundColor='#3a6ad4'; this.style.transform='scale(1.05)';"
@@ -259,7 +264,6 @@ cursor: pointer;
                        cursor: pointer;">
                <i class="fa-solid fa-file-pdf" style="font-size: 1.3rem;"></i> Visualizza
              </a>
-        </div>
     </div>
 
     </div>
