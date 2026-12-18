@@ -13,14 +13,14 @@ description: "La storia di AMO, Associazione Malati Oncologici ODV di Carpi, nat
     .storia-img img:hover { transform: scale(1.02); }
     
     .direttivo-box { 
-        background: #f8f9fa; 
-        border: 2px solid #e1f0ff; 
-        border-radius: 20px; 
+        background: #fff; 
+        border: 2px solid #004a99; 
+        border-radius: 15px; 
         padding: 40px; 
         max-width: 600px; 
         margin: 0 auto; 
         text-align: center;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     }
     .membro { margin-bottom: 10px; font-size: 1.1rem; color: #333; }
     .carica { color: #004a99; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; display: block; margin-bottom: 2px; }

@@ -15,7 +15,7 @@ font-size: 1.6rem !important;
 .container-flex-notizie {
 flex-direction: column-reverse;
 }
-.fb-container, .primo-piano-container, .sidebar-left-container {
+.fb-container, .primo-piano-container, .sidebar-left-container, .colonna-primo-piano {
 max-width: 100% !important;
 min-width: 100% !important;
 }
@@ -194,6 +194,9 @@ cursor: pointer;
 
     </div>
 
+    {# Colonna di destra: In primo piano e, sotto, l'ultimo numero di NotiziAMO #}
+    <div class="colonna-primo-piano" style="flex: 2; min-width: 350px; max-width: 650px; display: flex; flex-direction: column; gap: 30px;">
+
     <div class="primo-piano-container" style="flex: 2; min-width: 350px; max-width: 650px; background: #fff; border: 3px solid #004a99; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 25px rgba(0,0,0,0.15);">
         <div style="background: #004a99; color: white; padding: 20px 10px; text-align: center;">
             <h3 style="margin: 0; text-transform: uppercase; letter-spacing: 0.07em; font-size: clamp(1rem, 5vw, 1.8rem); font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 0.5em; white-space: nowrap;">
@@ -225,6 +228,40 @@ cursor: pointer;
             </p>
         </div>
         {% endif %}
+    </div>
+
+    <div class="notiziamo-container" style="width: 100%; background: #fff; border: 3px solid #004a99; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 25px rgba(0,0,0,0.15); text-align: center;">
+        <div style="background: #004a99; color: white; padding: 18px 10px;">
+            <h3 style="margin: 0; text-transform: uppercase; letter-spacing: 0.07em; font-size: clamp(1rem, 5vw, 1.6rem); font-weight: 900; white-space: nowrap;">
+                NotiziAMO 12/2026
+            </h3>
+        </div>
+        <div style="padding: 10px 20px 25px 20px;">
+             <a href="/img/in_primo_piano/NOTIZIAMO_DICEMBRE_2026.pdf"
+                target="_blank"
+                onmouseover="this.style.backgroundColor='#3a6ad4'; this.style.transform='scale(1.05)';"
+                onmouseout="this.style.backgroundColor='#416fc8'; this.style.transform='scale(1)';"
+                style="display: inline-flex;
+                       align-items: center;
+                       justify-content: center;
+                       padding: 14px 28px;
+                       margin-top: 15px;
+                       background-color: #416fc8;
+                       color: white;
+                       text-decoration: none;
+                       border-radius: 8px;
+                       font-weight: bold;
+                       font-size: 1.1rem;
+                       gap: 12px;
+                       line-height: 1;
+                       transition: all 0.2s ease;
+                       box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+                       cursor: pointer;">
+               <i class="fa-solid fa-file-pdf" style="font-size: 1.3rem;"></i> Visualizza
+             </a>
+        </div>
+    </div>
+
     </div>
 
 </div>
