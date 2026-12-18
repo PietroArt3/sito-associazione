@@ -27,7 +27,7 @@ description: "I servizi gratuiti di AMO Carpi per i pazienti oncologici: traspor
   <h2>Trasporti</h2>
   <div class="servizio-flex" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
     <div class="servizio-testo" style="flex: 1.5; min-width: 300px;">
-      Il servizio, che si avvale di 5 veicoli e 16 autisti volontari, è nato per trasportare pazienti oncologici che hanno bisogno di fare terapie, esami, visite di controllo in altri ospedali ed hanno difficoltà o sono impossibilitati ad usare i propri mezzi.
+      Il servizio, che si avvale di 5 veicoli e 18 autisti volontari, è nato per trasportare pazienti oncologici che hanno bisogno di fare terapie, esami, visite di controllo in altri ospedali ed hanno difficoltà o sono impossibilitati ad usare i propri mezzi.
       <br><br>
       I pazienti che si avvalgono del trasporto devono essere autosufficienti; questo per la sicurezza stessa dei trasportati. I pazienti per i quali è consigliato il trasporto in carrozzina devono essere accompagnati da un famigliare/accompagnatore.
       <br><br>
